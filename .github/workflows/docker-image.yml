@@ -12,7 +12,7 @@ jobs:
      if: github.event_name == 'push'
      steps:
        - name: checkout
-         uses: action/checkout@v6
+         uses: actions/checkout@v6
  
        - name: BUild backend image
          run: docker build -t hustelgrad-backend hustelgrad-backend/.
