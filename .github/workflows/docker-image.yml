@@ -1,18 +1,19 @@
-name: Docker Image CI
+name: Docker Image 
 
-on:
+on: 
   push:
-    branches: [ "main" ]
+    branches: [main]
   pull_request:
-    branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
-
-  build:
-
-    runs-on: ubuntu-latest
-
-    steps:
-    - uses: actions/checkout@v4
-    - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag my-image-name:$(date +%s)
+   build:
+     runs-on: ubuntu-latest
+     if: github.event_name == 'push'
+     steps:
+       - name: checkout
+         uses: action/checkout@v6
+ 
+       - name: BUild backend image
+         run: docker build -t hustelgrad-backend hustelgrad-backend/.
+         
