@@ -14,6 +14,21 @@ jobs:
        - name: checkout
          uses: actions/checkout@v6
  
-       - name: BUild backend image
+       - name: Build backend image
          run: docker build -t hustlegrad-backend hustlegrad-backend/.
+
+       - name: Build frontend image
+         run: docker build -t hustlegrad-frontend hustlegrad-frontend/.
+
+       - name: Save docker images
+         run: docker save -o image.tar \ 
+              hustlegrad-backend:latest \
+              hustlegrad-frontend:latest
+
+       - name: Upload the artifact
+         uses: actions/upload-artifact@v6
+         with:
+          name: docker image
+          path: image.tar
+          
          
